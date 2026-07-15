@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse a Combined Log Format access log into a JSON traffic summary."
+
+[metadata]
+category = "data_processing"
+subcategory = "log_analysis"
+task_objective = ["parse_logs", "generate_report"]
+artifact_type = ["json_file"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Requires correctly parsing request paths from Combined Log Format records, aggregating counts, and emitting an exact JSON schema."
+solution_explanation = "Read each non-empty record, collect client IPs, count request paths while preserving first-seen tie order, and write the three aggregate values to report.json."
+verification_explanation = "Pytest validates the exact JSON keys and types, then checks each aggregate against constants independently derived from the supplied access log."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
